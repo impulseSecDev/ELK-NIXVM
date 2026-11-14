@@ -8,7 +8,6 @@
   imports =
     [ 
       ./disko-config.nix
-      ./prochot.nix
       ./elk.nix
       ./fluent-bit.nix
       ./wireguard.nix
