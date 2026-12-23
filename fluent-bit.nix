@@ -23,15 +23,18 @@
     end
   '';
 
-  # Lua script for Fail2Ban parsing
   environment.etc."fluent-bit/fail2ban-parse.lua".text = ''
     function parse_fail2ban(tag, timestamp, record)
       local msg = record["message"] or ""
-      local jail, action, ip = string.match(msg, "%%[([^%%]]+)%%]%s+(%%w+)%s+([%%d%%.]+)")
+      local jail, action, ip = string.match(msg, "%[([^%]]+)%]%s+(%w+)%s+([%d%.]+)")
       if jail then
         record["jail"] = jail
         record["action"] = action
         record["src_ip"] = ip
+      end
+      local jail_only = string.match(msg, "%[([^%]]+)%]")
+      if jail_only and not jail then
+        record["jail"] = jail_only
       end
       return 1, timestamp, record
     end
@@ -44,15 +47,6 @@
         Format      json
         Time_Key    timestamp
         Time_Format %Y-%m-%dT%H:%M:%S.%L%z
-        Time_Keep   On
-
-    [PARSER]
-        Name        syslog-rfc5424
-        Format      regex
-        Regex       ^<(?<pri>[0-9]+)>+(?<version>[1-9]) (?<timestamp>[^ ]+) (?<hostname>[^ ]+) (?<appname>[^ ]+) (?<procid>[^ ]+) (?<msgid>[^ ]+) (?<structured_data>(\[.+\]|[^ ])) (?<message>.+)$
-        Time_Key    timestamp
-        # Removed .%L to match the timestamp OPNsense is actually sending
-        Time_Format %Y-%m-%dT%H:%M:%S%z
         Time_Keep   On
 
     [PARSER]

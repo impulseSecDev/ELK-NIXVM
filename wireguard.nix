@@ -82,6 +82,12 @@
       PublicKey = 0ptDx5oRggA2ZxY9gSaufAR4HzYws9XIO0SxEj7gmRM=
       AllowedIPs = ${config.sops.placeholder."wg0_sprint_allowedips"}
       PersistentKeepalive = 25
+
+      [Peer]
+      #Flash
+      PublicKey = 0ptDx5oRggA2ZxY9gSaufAR4HzYws9XIO0SxEj7gmRM=
+      AllowedIPs = ${config.sops.placeholder."wg0_sprint_allowedips"}
+      PersistentKeepalive = 25
     '';
     path = "/run/secrets/wg0.conf";
     mode = "0400";
