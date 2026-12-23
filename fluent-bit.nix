@@ -66,9 +66,10 @@
     [PARSER]
         Name        syslog-rfc5424
         Format      regex
-        Regex       ^\<(?<pri>[0-9]{1,5})\>1 (?<time>[^ ]+) (?<host>[^ ]+) (?<ident>[^ ]+) (?<pid>[-0-9]+) (?<msgid>[^ ]+) (?<extradata>(\[(.*)\]|-)) (?<message>.+)$
-        Time_Key    time
-        Time_Format %Y-%m-%dT%H:%M:%S.%L
+        Regex       ^<(?<pri>[0-9]+)>+(?<version>[1-9]) (?<timestamp>[^ ]+) (?<hostname>[^ ]+) (?<appname>[^ ]+) (?<procid>[^ ]+) (?<msgid>[^ ]+) (?<structured_data>(\[.+\]|[^ ])) (?<message>.+)$
+        Time_Key    timestamp
+        # Removed .%L to match the timestamp OPNsense is actually sending
+        Time_Format %Y-%m-%dT%H:%M:%S%z
         Time_Keep   On
         Types       pid:integer
       '';
