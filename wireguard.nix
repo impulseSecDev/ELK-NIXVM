@@ -85,7 +85,7 @@
 
       [Peer]
       #Flash
-      PublicKey = 0ptDx5oRggA2ZxY9gSaufAR4HzYws9XIO0SxEj7gmRM=
+      PublicKey = upk7JecNSo/QkJzB2l5xHzb+sR02ekk16vTfcm6L7Do= 
       AllowedIPs = ${config.sops.placeholder."wg0_sprint_allowedips"}
       PersistentKeepalive = 25
     '';
