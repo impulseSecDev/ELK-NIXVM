@@ -86,7 +86,7 @@
       [Peer]
       #Flash
       PublicKey = upk7JecNSo/QkJzB2l5xHzb+sR02ekk16vTfcm6L7Do= 
-      AllowedIPs = ${config.sops.placeholder."wg0_sprint_allowedips"}
+      AllowedIPs = ${config.sops.placeholder."wg0_flash_allowedips"}
       PersistentKeepalive = 25
     '';
     path = "/run/secrets/wg0.conf";
